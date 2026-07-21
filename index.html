@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAME·SIM — 3D Arcade Simulator</title>
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three.module.min.js",
+    "three/addons/controls/OrbitControls.js": "./vendor/OrbitControls.js",
+    "three/addons/geometries/RoundedBoxGeometry.js": "./vendor/RoundedBoxGeometry.js",
+    "three/addons/environments/RoomEnvironment.js": "./vendor/RoomEnvironment.js"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="scene"></canvas>
+
+<!-- HUD -->
+<header class="hud hud-top">
+  <div class="brand">
+    <span class="brand-dot"></span>MAME·SIM <em>3D ARCADE</em>
+  </div>
+  <div class="hud-actions">
+    <select id="core-select" title="模拟器核心">
+      <option value="mame2003_plus">MAME 2003-Plus</option>
+      <option value="fbneo">FinalBurn Neo</option>
+    </select>
+    <button id="keymap-btn" title="按键映射">⌨ KEYS</button>
+    <button id="drop-btn">+ DROP ROM</button>
+  </div>
+</header>
+
+<footer class="hud hud-bottom">
+  <div id="status">拖放 .zip 街机 ROM 到页面开始 · 点击机柜按钮 / 摇动摇杆 / 投币口均可操作</div>
+  <div class="hint">拖拽旋转 · 滚轮缩放 · 键盘方向键/Z/X/A/S/Q/E + V 投币 + Enter 开始</div>
+</footer>
+
+<!-- 全屏拖放提示 -->
+<div id="drop-overlay"><div class="drop-box">松开以载入 ROM</div></div>
+
+<!-- EmulatorJS 实际运行的容器：移出视口但保持可交互（不能 display:none） -->
+<div id="emulator"></div>
+<input type="file" id="rom-input" accept=".zip,.7z,.rar,.bin,.rom" hidden>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

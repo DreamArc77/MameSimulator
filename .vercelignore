@@ -1,0 +1,5 @@
+# 部署时排除：本地调试/开发产物
+tools/
+roms/
+.zcode/
+.vercel

@@ -1,0 +1,7 @@
+# 用户临时 ROM 放置区（游戏库在 games/，这里只留 README）
+roms/*.zip
+
+# 开发工具缓存
+.zcode/
+*.log
+__pycache__/
