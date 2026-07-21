@@ -35,6 +35,18 @@
 
 刷新后游戏柜上就会出现新卡带。
 
+## 部署（Vercel）
+
+零配置，开箱即用——EmulatorJS 运行时与核心 wasm 已内置于 `vendor/ejs/`
+（~15MB，含 MAME 2003-Plus / FinalBurn Neo），**无需任何外部 CDN**：
+
+```bash
+npx vercel          # 项目目录下，框架选 Other，无构建命令
+npx vercel --prod
+```
+
+或在 Vercel 网页端直接 Import 本仓库，push 即自动部署。
+
 ## 局域网部署
 
 ```bash
